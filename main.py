@@ -24,15 +24,13 @@ class ImageProcessingApp:
         file_menu.add_command(label="Görüntü Aç (Open File)", command=self.open_file)
         file_menu.add_command(label="Farklı Kaydet (Save As)", command=self.save_file)
         file_menu.add_separator()
+        file_menu.add_command(label="Çıkış", command=self.root.quit)
         menubar.add_cascade(label="Dosya", menu=file_menu)
 
-        exitbar = tk.Menu(self.root, tearoff=0)
-        menubar.add_cascade(label="Çıkış", command=self.root.quit)
-        
         self.root.config(menu=menubar)
 
         # Yan Panel (Side Bar)
-        sidebar = tk.Frame(self.root, width=200, bg="lightgray", relief=tk.SUNKEN, borderwidth=2)
+        sidebar = tk.Frame(self.root, width=200, bg="#E8EDF2", relief=tk.SUNKEN, borderwidth=2)
         sidebar.pack(side=tk.LEFT, fill=tk.Y)
 
         btn_gray = tk.Button(sidebar, text="Gri Seviye (RGB -> Gray)", command=self.convert_to_grayscale)
